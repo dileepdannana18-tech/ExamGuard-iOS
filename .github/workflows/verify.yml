@@ -1,0 +1,34 @@
+name: Verify ExamGuard
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r backend/requirements.txt
+      - run: python manage.py makemigrations --check --dry-run
+        working-directory: backend
+      - run: python manage.py test
+        working-directory: backend
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path ios/Core
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: ios
+      - name: Compile native iOS simulator app
+        working-directory: ios
+        run: xcodebuild -project ExamGuard.xcodeproj -scheme ExamGuard -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Archive simulator app
+        run: ditto -c -k --keepParent ios/build/Build/Products/Debug-iphonesimulator/ExamGuard.app ExamGuard-simulator.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExamGuard-simulator
+          path: ExamGuard-simulator.zip

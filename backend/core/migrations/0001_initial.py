@@ -1,0 +1,15 @@
+from django.conf import settings
+from django.db import migrations, models
+import django.db.models.deletion
+import django.core.validators
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = [migrations.swappable_dependency(settings.AUTH_USER_MODEL)]
+    operations = [
+        migrations.CreateModel(name='Exam', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('title', models.CharField(max_length=160)), ('duration_minutes', models.PositiveIntegerField(default=10, validators=[django.core.validators.MinValueValidator(1), django.core.validators.MaxValueValidator(180)])), ('published', models.BooleanField(default=False)), ('teacher', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL))]),
+        migrations.CreateModel(name='Question', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('prompt', models.TextField()), ('option_a', models.CharField(max_length=250)), ('option_b', models.CharField(max_length=250)), ('option_c', models.CharField(max_length=250)), ('option_d', models.CharField(max_length=250)), ('correct', models.PositiveSmallIntegerField(choices=[(0,'A'),(1,'B'),(2,'C'),(3,'D')])), ('exam', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='questions', to='core.exam'))]),
+        migrations.CreateModel(name='Attempt', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('deadline', models.DateTimeField()), ('submitted_at', models.DateTimeField(blank=True, null=True)), ('answers', models.JSONField(blank=True, default=dict)), ('score', models.PositiveIntegerField(blank=True, null=True)), ('revision', models.PositiveIntegerField(default=0)), ('background_events', models.PositiveIntegerField(default=0)), ('exam', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.exam')), ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL))], options={'constraints':[models.UniqueConstraint(fields=('exam','student'),name='one_attempt')]}),
+        migrations.CreateModel(name='AttendanceSession', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('title', models.CharField(max_length=120)), ('expires_at', models.DateTimeField()), ('teacher', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL))]),
+        migrations.CreateModel(name='Attendance', fields=[('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')), ('marked_at', models.DateTimeField(auto_now_add=True)), ('session', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.attendancesession')), ('student', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL))], options={'constraints':[models.UniqueConstraint(fields=('session','student'),name='one_attendance')]}),
+    ]

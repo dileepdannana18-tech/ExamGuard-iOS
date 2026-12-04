@@ -1,0 +1,42 @@
+name: ExamGuard
+options:
+  bundleIdPrefix: com.examguard.demo
+  deploymentTarget:
+    iOS: '16.0'
+packages:
+  ExamCore:
+    path: Core
+settings:
+  base:
+    SWIFT_VERSION: '5.0'
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '1'
+targets:
+  ExamGuard:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: ExamCore
+        product: ExamCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.examguard.demo.native
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ExamGuard
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSCameraUsageDescription: Scan classroom attendance QR codes.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Connect to the demonstration server on your local network.
+        TARGETED_DEVICE_FAMILY: '1'
+      configs:
+        Debug:
+          INFOPLIST_FILE: DebugInfo.plist
+        Release:
+          GENERATE_INFOPLIST_FILE: YES
+schemes:
+  ExamGuard:
+    build:
+      targets:
+        ExamGuard: all
+    run:
+      config: Debug
