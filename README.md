@@ -1,4 +1,4 @@
-# ExamGuard Native iOS
+﻿# ExamGuard Native iOS
 
 SwiftUI + Swift (iOS 16+) with Django REST Framework. AI-assisted portfolio starter for assessment and attendance. This is not the React Native version. It is not an official BodhiVerse product and does not guarantee employment.
 
@@ -53,7 +53,7 @@ Without a borrowed Mac, paid Apple Developer membership plus a correctly configu
 
 Use API URL `http://<LAPTOP-IP>:8000/api/` on iPhone; `http://127.0.0.1:8000/api/` only if the server runs on the simulator host. Prefer HTTPS outside a trusted local demo. Debug plist relaxes ATS for local HTTP; the API client restricts HTTP to private/local endpoints. Release config does not relax ATS. Never publish this development configuration.
 
-- Sign in as student, start Computer Networks · Practice. Answer two questions. Disable Wi-Fi/cellular (after exam loaded), answer another, enable connectivity before deadline and confirm sync. Kill/reopen the app to check persisted draft and session; reconnect before deadline. Submit and verify server score. Start another exam using Django admin for repeat trials. Do not edit published exams with active attempts.
+- Sign in as student, start Computer Networks Â· Practice. Answer two questions. Disable Wi-Fi/cellular (after exam loaded), answer another, enable connectivity before deadline and confirm sync. Kill/reopen the app to check persisted draft and session; reconnect before deadline. Submit and verify server score. Start another exam using Django admin for repeat trials. Do not edit published exams with active attempts.
 - Teacher signs in and creates a session, refreshes its QR code and views attendance count. Use a second screen or the following command to demonstrate scanning with a single iPhone. Keep server running and open another PowerShell in `backend`:
 
 ```powershell
@@ -76,6 +76,7 @@ Swift 6.2.1 on Linux compiled the platform-independent package; all six XCTest t
 Review and personally implement improvements; be transparent about AI assistance. Do not present starter code as independently written or untested features as verified. BodhiVerse's exact native iOS hiring criteria are not confirmed. Respect its application instructions for original CV/SOP and project submissions. For an interview, practice explaining Swift value types, Codable, optionals, async/await, @StateObject/@Published, Keychain, AVFoundation, app lifecycle, offline sync and server-authoritative deadlines.
 
 
+
 ## Application Screenshots
 
 The native SwiftUI application was compiled using Xcode
@@ -84,15 +85,15 @@ with a Django REST Framework backend running on Windows.
 
 | Login Screen | Student Dashboard |
 |:---:|:---:|
-| <img src="screenshots/login.png" width="250" alt="Login screen"> | <img src="screenshots/student-dashboard.png" width="250" alt="Student dashboard"> |
+| <img src="screenshots/login.jpeg" width="250" alt="Login screen"> | <img src="screenshots/student-dashboard.jpeg" width="250" alt="Student dashboard"> |
 
 | Examination Screen | Exam Results |
 |:---:|:---:|
-| <img src="screenshots/exam-screen.png" width="250" alt="Timed examination"> | <img src="screenshots/exam-result.png" width="250" alt="Server-verified results"> |
+| <img src="screenshots/exam-screen.jpeg" width="250" alt="Timed examination"> | <img src="screenshots/exam-result.jpeg" width="250" alt="Server-verified results"> |
 
-| Teacher Dashboard |
-|:---:|
-| <img src="screenshots/teacher-dashboard.png" width="250" alt="Teacher dashboard"> |
+| Teacher Dashboard | Attendance QR Code |
+|:---:|:---:|
+| <img src="screenshots/teacher-dashboard.jpeg" width="250" alt="Teacher dashboard"> | <img src="screenshots/attendance-qr.jpeg" width="250" alt="Attendance QR code"> |
 
 ## Testing and Verification
 
@@ -112,4 +113,5 @@ with a Django REST Framework backend running on Windows.
 - Swift and SwiftUI
 - Python and Django REST Framework
 - SQLite
+
 
