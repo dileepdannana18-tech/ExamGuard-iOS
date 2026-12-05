@@ -74,3 +74,42 @@ Swift 6.2.1 on Linux compiled the platform-independent package; all six XCTest t
 ## Application integrity and learning
 
 Review and personally implement improvements; be transparent about AI assistance. Do not present starter code as independently written or untested features as verified. BodhiVerse's exact native iOS hiring criteria are not confirmed. Respect its application instructions for original CV/SOP and project submissions. For an interview, practice explaining Swift value types, Codable, optionals, async/await, @StateObject/@Published, Keychain, AVFoundation, app lifecycle, offline sync and server-authoritative deadlines.
+
+
+## Application Screenshots
+
+The native SwiftUI application was compiled using Xcode
+through GitHub Actions and tested on a physical iPhone 13,
+with a Django REST Framework backend running on Windows.
+
+| Login Screen | Student Dashboard |
+|:---:|:---:|
+| <img src="screenshots/login.png" width="250" alt="Login screen"> | <img src="screenshots/student-dashboard.png" width="250" alt="Student dashboard"> |
+
+| Examination Screen | Exam Results |
+|:---:|:---:|
+| <img src="screenshots/exam-screen.png" width="250" alt="Timed examination"> | <img src="screenshots/exam-result.png" width="250" alt="Server-verified results"> |
+
+| Teacher Dashboard |
+|:---:|
+| <img src="screenshots/teacher-dashboard.png" width="250" alt="Teacher dashboard"> |
+
+## Testing and Verification
+
+- Successfully compiled a native iOS application using GitHub Actions.
+- Installed and tested the application on an iPhone 13.
+- Verified student and teacher authentication.
+- Tested timed examinations and question navigation.
+- Verified examination submission and server-side grading.
+- Recorded application background events during examinations.
+- Passed 6 Swift core unit tests and 4 Django backend tests.
+
+## Development Environment
+
+- Windows 11
+- iPhone 13
+- GitHub Actions with macOS and Xcode
+- Swift and SwiftUI
+- Python and Django REST Framework
+- SQLite
+
